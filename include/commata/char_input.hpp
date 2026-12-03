@@ -520,19 +520,16 @@ template <class Ch, class Tr, class Allocator>
 
 namespace detail {
 
-struct are_make_char_input_args_impl
+class are_make_char_input_args_impl
 {
-#ifdef __GNUC__
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-#endif
+    template <class T>
+    static auto use(T&&) -> T&&;
+
+public:
     template <class... Args>
     static auto check(std::void_t<Args...>*) -> decltype(
-        make_char_input(std::declval<Args>()...),
+        use(make_char_input(std::declval<Args>()...)),
         std::true_type());
-#ifdef __GNUC__
-#pragma GCC diagnostic pop
-#endif
 
     template <class... Args>
     static auto check(indirect_t, std::void_t<Args...>* p) -> decltype(
